@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - Personal Inventory</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="login-container">
+    <h2>New Here? Let’s Build Your Taco 🌯</h2>
+    <form th:action="@{/signup}" method="post" id="signupForm">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" required>
+        </div>
+
+        <div class="form-buttons">
+            <button type="submit">Sign Up</button> <!-- Added submit button -->
+            <button type="button" onclick="window.location.href='/login'">Back to Login</button>
+        </div>
+
+        <p class="error-message" th:text="${errorMessage}"></p>
+        <p class="success-message" th:text="${successMessage}"></p>
+    </form>
+</div>
+<script src="/js/signup.js"></script>
+</body>
+</html>

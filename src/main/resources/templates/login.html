@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Personal Inventory</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="login-container">
+    <h2>Login? Nah, Let’s Taco ‘bout Access 🌮</h2>
+
+    <!-- Login Form -->
+    <form th:action="@{/login}" method="post" id="loginForm">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+        </div>
+
+        <div class="form-buttons">
+            <button type="submit" class="login-btn">Login</button>
+        </div>
+
+        <div class="form-buttons">
+            <button type="button" onclick="window.location.href='/signup'">Sign Up</button>
+            <button type="button" onclick="window.location.href='/forgotPassword'">Forgot Password?</button>
+        </div>
+
+        <div class="form-buttons">
+            <button type="button" onclick="window.location.href='/oauth2/authorization/google'">Sign in with Google</button>
+        </div>
+
+        <p class="error-message" th:text="${errorMessage}" id="errorMessage"></p>
+    </form>
+</div>
+
+<script src="/js/login.js"></script>
+</body>
+</html>

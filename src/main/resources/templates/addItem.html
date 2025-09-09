@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Item - Personal Inventory</title>
+    <link rel="stylesheet" th:href="@{/css/addItem.css}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Add New Inventory Item</h2>
+
+    <!-- Form for adding inventory item -->
+    <form th:action="@{/addItem}" th:object="${item}" method="post" enctype="multipart/form-data" class="item-form">
+
+        <div class="form-group">
+            <label for="name">Item Name</label>
+            <input type="text" th:field="*{name}" id="name" placeholder="Enter item name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select th:field="*{category}" id="category" required>
+                <option value="" disabled selected>Select category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Clothes">Clothes</option>
+                <option value="Books">Books</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Kitchen">Kitchen</option>
+                <option value="Sports">Sports</option>
+                <option value="Miscellaneous">Miscellaneous</option>
+                <option value="Toys">Toys</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="purchaseDate">Purchase Date</label>
+            <input type="date" th:field="*{purchaseDate}" id="purchaseDate" required>
+        </div>
+
+        <div class="form-group">
+            <label for="warrantyExpiry">Warranty Expiry</label>
+            <input type="date" th:field="*{warrantyExpiry}" id="warrantyExpiry">
+        </div>
+
+        <div class="form-group">
+            <label for="receiptFile">Upload Receipt (PDF/Image)</label>
+            <div class="file-input-wrapper">
+                <button type="button">Choose File</button>
+                <input type="file" th:field="*{receiptFile}" id="receiptFile" accept=".pdf,image/*">
+            </div>
+            <div id="fileName" class="file-name">No file chosen</div>
+        </div>
+
+        <div class="form-buttons">
+            <button type="submit" class="submit-btn">Add Item</button>
+            <button type="button" class="back-btn" onclick="window.location.href='/dashboard'">Back to Dashboard</button>
+        </div>
+
+    </form>
+</div>
+
+<script th:src="@{/js/addItem.js}"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Personal Inventory</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+
+<header>
+    <h1>Personal Inventory Dashboard</h1>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout-btn">Logout</button>
+    </form>
+</header>
+
+<nav>
+    <button type="button" onclick="showSection('all')">All Items</button>
+    <button type="button" onclick="showSection('Electronics')">Electronics</button>
+    <button type="button" onclick="showSection('Clothes')">Clothes</button>
+    <button type="button" onclick="showSection('Books')">Books</button>
+    <button type="button" onclick="showSection('Furniture')">Furniture</button>
+    <button type="button" onclick="showSection('Kitchen')">Kitchen</button>
+    <button type="button" onclick="showSection('Sports')">Sports</button>
+    <button type="button" onclick="showSection('Miscellaneous')">Miscellaneous</button>
+    <button type="button" onclick="showSection('Other')">Other</button>
+</nav>
+
+<main>
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search inventory..." onkeyup="searchTable()">
+    </div>
+
+    <table class="inventory-table" id="inventoryTable">
+        <thead>
+        <tr>
+            <th>Item Name</th>
+            <th>Category</th>
+            <th>Purchase Date</th>
+            <th>Warranty Expiry</th>
+            <th>Receipt</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Thymeleaf loop to display items dynamically -->
+        <tr data-category="${item.category}" th:each="item : ${items}">
+            <td th:text="${item.name}">Item Name</td>
+            <td th:text="${item.category}">Category</td>
+            <td th:text="${item.purchaseDate}">2025-01-15</td>
+            <td th:text="${item.warrantyExpiry}">2026-01-15</td>
+            <td>
+                <button type="button" class="view-btn"
+                        th:if="${item.receiptUrl != null}"
+                        th:data-receipt-url="${item.receiptUrl}"
+                        onclick="openReceipt(this)">
+                    📄 View
+                </button>
+                <span th:if="${item.receiptUrl == null}">No Receipt</span>
+            </td>
+            <td>
+                <button type="button" class="edit-btn"
+                        th:data-item-id="${item.id}"
+                        onclick="editItem(this)">
+                    ✏️ Edit
+                </button>
+                <button type="button" class="delete-btn"
+                        th:data-item-id="${item.id}"
+                        onclick="deleteItem(this)">
+                    🗑️ Delete
+                </button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <button type="button" class="add-item-btn" onclick="window.location.href='/addItem'">Add New Item</button>
+</main>
+
+<script th:src="@{/js/dashboard.js}"></script>
+
+<script>
+    function openReceipt(buttonElement) {
+        const receiptUrl = buttonElement.getAttribute('data-receipt-url');
+        if (receiptUrl) {
+            window.open(receiptUrl, '_blank');
+        }
+    }
+
+    function editItem(buttonElement) {
+        const itemId = buttonElement.getAttribute('data-item-id');
+        window.location.href = '/editItem/' + itemId;
+    }
+
+    function deleteItem(buttonElement) {
+        const itemId = buttonElement.getAttribute('data-item-id');
+        if (confirm('Are you sure you want to delete this item?')) {
+            window.location.href = '/deleteItem/' + itemId;
+        }
+    }
+</script>
+
+</body>
+</html>

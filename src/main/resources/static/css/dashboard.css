@@ -1,0 +1,107 @@
+body {
+    background-color: #F8FAFC;
+    font-family: Arial, sans-serif;
+    color: #374151;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #9CA3AF;
+    padding: 1rem 2rem;
+    color: #FFFFFF;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.logout-btn {
+    background-color: #60A5FA;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #FFFFFF;
+}
+
+.logout-btn:hover {
+    background-color: #3B82F6;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    margin: 1rem 0;
+    gap: 0.5rem;
+}
+
+nav button {
+    background-color: #9CA3AF;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #FFFFFF;
+}
+
+nav button:hover {
+    background-color: #7C7C7C;
+}
+
+main {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.search-bar {
+    margin-bottom: 1rem;
+    text-align: right;
+}
+
+.search-bar input {
+    padding: 0.5rem;
+    border: 1px solid #9CA3AF;
+    border-radius: 5px;
+    font-size: 1rem;
+    width: 250px;
+}
+
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.inventory-table th, .inventory-table td {
+    border: 1px solid #D1D5DB;
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.inventory-table th {
+    background-color: #9CA3AF;
+    color: #FFFFFF;
+}
+
+.inventory-table tr:nth-child(even) {
+    background-color: #F3F4F6;
+}
+
+.add-item-btn {
+    margin-top: 1rem;
+    background-color: #60A5FA;
+    color: #FFFFFF;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.add-item-btn:hover {
+    background-color: #3B82F6;
+}
